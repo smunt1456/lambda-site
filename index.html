@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lambda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+  <link rel="preload" href="assets/fonts/Forta.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tins.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <!-- Shoal halftone background: Caustic (shoal-bg.js) -->
+  <div class="shoal-wrap" aria-hidden="true"><canvas id="shoal-bg"></canvas></div>
+  <!-- the official atdumich.com header -->
+  <nav class="site-nav" aria-label="Alpha Theta Delta">
+    <a class="site-nav__logo" href="https://atdumich.com/"><img src="assets/atd-logo.png" width="392" height="172" alt="Alpha Theta Delta"></a>
+    <div class="site-nav__links">
+      <a href="https://atdumich.com/recruitment">Recruitment</a>
+      <a href="https://atdumich.com/board">Board</a>
+      <a href="https://atdumich.com/classes">Classes</a>
+    </div>
+  </nav>
+  <header class="hero" aria-label="lambda">
+    <div class="hero__stage">
+      <video class="hero__fish" src="assets/fish/header.mp4" poster="assets/fish/header-poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true"></video>
+    </div>
+    <h1 class="visually-hidden">lambda</h1>
+  </header>
+
+  <main class="sea">
+
+    <div class="shore">
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title" class="about__title">What is a Lambda?</h2>
+        <div class="about__body">
+          <p>Fish are community creatures, moving smoothly as an equal group, creating beautiful designs in the water as they do. Similarly, we Lambdas stick together, collaborating with our unique skills and backgrounds to make something new.</p>
+          <p>Our class’ visual identity expands upon this, prioritizing motion, fluidity, and the culmination of many smaller elements into a whole. We emphasized each individual Lambda’s uniqueness through personally designed fish, all a part of the same school.</p>
+          <p>Each Lambda is special, but our collaboration is what makes us exceptional. A class that swims together stays together!</p>
+        </div>
+      </section>
+
+      <section class="meet" aria-labelledby="meet-title">
+        <h2 id="meet-title" class="meet__title">Meet the Lambdas</h2>
+        <div class="meet__hint">
+          <span>hover over a tin to crack it open.</span>
+        </div>
+        <div class="tray" id="tray"></div>
+      </section>
+    </div>
+
+
+    <div class="depths">
+      <!-- "How to catch a lambda": pop the castle's bubbles to find each Lambda's bait (catch.js) -->
+      <section class="catch" aria-labelledby="catch-title">
+        <h2 id="catch-title" class="catch__title">How to catch a lambda</h2>
+        <p class="catch__hint"><span>wonder how you can reel in a lambda? pop their bait.</span></p>
+        <div class="catch__stage"></div>
+      </section>
+
+      <section class="scales" aria-labelledby="scales-title">
+        <header class="scales__head">
+          <h2 id="scales-title" class="scales__title">Lambda Class</h2>
+          <p class="scales__hint">brush over the scales to shed them.</p>
+        </header>
+        <div class="scales__print">
+          <div class="scales__frame">
+            <img src="assets/img/class-photo.jpg" alt="The Lambda class group photo">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- the Lambda wordmark, gathered out of dots that ride the water (mark.js) -->
+      <section class="mark" aria-label="Lambda">
+        <img class="mark__img" src="assets/lambda-mark.png" width="1247" height="340" alt="Lambda">
+      </section>
+
+      <!-- the official atdumich.com footer -->
+      <footer class="foot">
+        <nav class="foot__group" aria-label="social">
+          <a href="https://www.instagram.com/atdumich/">Instagram</a><span aria-hidden="true">|</span><a href="https://www.linkedin.com/company/alpha-theta-delta-umich/">LinkedIn</a>
+        </nav>
+        <nav class="foot__group" aria-label="site">
+          <a href="https://atdumich.com/recruitment">Recruitment</a><span aria-hidden="true">|</span><a href="https://atdumich.com/board">Board</a><span aria-hidden="true">|</span><a href="https://atdumich.com/classes">Classes</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+
+
+  <script src="shoal-bg.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

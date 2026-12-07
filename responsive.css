@@ -1,0 +1,55 @@
+/* ======================================================================
+   Responsive. The layout above is the desktop design in --u (1% of the
+   window); below ~1024px those sizes get too small to read, so text gets
+   a readable floor, the column widens and the tin grid drops columns.
+   ====================================================================== */
+
+/* nothing may push the page sideways (the hero art and peeling tin lids reach past the edges) */
+.hero, .sea { overflow-x: clip; }
+
+/* never let body copy drop below a readable size */
+.about__body, .meet__hint, .scales__hint, .catch__hint { font-size: max(15px, calc(1.72 * var(--u))); }
+.about__title, .meet__title, .scales__title, .catch__title { font-size: max(30px, calc(5.2 * var(--u))); }
+
+/* touch: vertical drags scroll the page; a sideways swipe brushes the scales */
+@media (hover: none) {
+  .scales__frame canvas { touch-action: pan-y; }
+}
+
+/* tablet */
+@media (max-width: 1024px) {
+  .about, .meet, .scales, .catch { width: min(88vw, 720px); }
+  .about__body { width: min(100%, 560px); }
+  .about { padding-top: 24px; }
+  .meet, .foot, .mark, .catch { margin-top: 110px; }
+  .mark { width: min(88vw, 720px); }
+  .depths .scales { padding-top: 110px; }
+  .about__body, .meet__hint, .scales__hint, .catch__hint { font-size: 16px; line-height: 1.5; }
+  .meet__hint { margin: 14px 0 36px; }
+  .scales__hint { margin-top: 14px; }
+  .scales__head { margin-bottom: 24px; }
+  .tray { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 5vw; row-gap: 5vw;
+    --tray-w: min(calc(1.2 * (min(88vw, 720px) - 10vw) + 10vw), calc(100vw - 48px)); }
+  .catch__stage { --stage-w: min(calc(1.2 * (min(88vw, 720px) - 10vw) + 10vw), calc(100vw - 48px)); }
+  .tin:nth-child(4n + 2), .tin:nth-child(4n + 4) { margin-top: 0; }
+  .tin:nth-child(3n + 2) { margin-top: 6vw; }
+  .hero__fish { width: min(76vw, 582px); max-width: none; }
+}
+
+/* phone */
+@media (max-width: 640px) {
+  .about, .meet, .scales, .catch { width: calc(100vw - 40px); }
+  .about__title, .meet__title, .scales__title, .catch__title { font-size: clamp(30px, 9.4vw, 42px); line-height: 1.05; }
+  .about__body p + p { margin-top: 1em; }
+  .meet, .foot, .mark, .catch { margin-top: 88px; }
+  .mark { width: calc(100vw - 40px); }
+  .depths .scales { padding-top: 88px; }
+  .tray { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6vw; row-gap: 7vw; padding: 0;
+    --tray-w: calc(1.2 * (83vw - 40px) + 6vw); }
+  .catch__stage { --stage-w: calc(1.2 * (83vw - 40px) + 6vw); }
+  .tin:nth-child(3n + 2) { margin-top: 0; }
+  .tin:nth-child(2n) { margin-top: 12vw; }
+  .hero { min-height: 560px; }
+  .hero__fish { width: 91vw; }
+  .scales__print { padding: 6px; }
+}

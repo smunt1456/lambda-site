@@ -1,0 +1,342 @@
+/* lambda — desktop layout. Sizes are in --u (1% of the window, capped at 1440px wide)
+   so the page scales like the 16:9 mockup but stops growing on big screens. */
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Forta";
+  src: url("assets/fonts/Forta.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  /* One layout unit = 1% of the window width, capped at the 1440px design width,
+     so on big screens nothing keeps growing; the page centres instead. */
+  --u: min(1vw, 14.4px);
+
+  /* palette */
+  --navy: #14105c;   /* dark blue: the background */
+  --teal: #8a1f55;   /* plum */
+  --orange: #e44d6b; /* coral pink: headings and accents */
+  --pale: #f1ddee;   /* pale pink */
+  --yellow: #f2d9b6; /* cream: text on the dark background */
+
+
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  position: relative; /* the background's wrap spans the whole page */
+  /* the original blue at the top, sinking darker the further down the page you go
+     (the halftone darkens with it: cfg.bgDeep / c1Deep / c4Deep in shoal-bg.js) */
+  background: #14105c linear-gradient(180deg, #14105c 0%, #0e0b48 30%, #080731 65%, #03031a 100%);
+  color: var(--navy);
+  font-family: "Outfit", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: calc(56.25 * var(--u));
+  /* no background of its own: the halftone shader shows through. Not clipped: the art
+     swells as you scroll away and has faded out before it would reach the edge */
+}
+.hero__stage {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  will-change: transform;
+  mix-blend-mode: screen; /* the video's black falls away, only the glowing fish shows */
+}
+.hero__fish {
+  /* FINALHEADER.gif cropped to 630 x 404 around the art */
+  width: calc(63.7 * var(--u));
+  max-width: 120vw; /* the hero clips sideways */
+  height: auto;
+  aspect-ratio: 630 / 404;
+  max-height: calc(100svh - 120px); /* short or landscape screens: the video shrinks to fit (it letterboxes inside its box) */
+  /* soft edges, so the few frames that reach the edge of the crop fade out instead of being cut */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- Below the hero ----------
+   No section backgrounds anywhere: the Caustic halftone shader (shoal-bg.js)
+   is the background for the whole page and scrolls with it. */
+
+.sea { position: relative; }
+/* The halftone canvas lives in the page and scrolls natively with it; shoal-bg.js keeps it
+   parked over the screen (plus a margin above and below). The wrap clips it to the page. */
+.shoal-wrap { position: absolute; inset: 0; overflow: clip; z-index: -1; pointer-events: none; }
+#shoal-bg { position: absolute; left: 0; top: 0; width: 100%; display: block; will-change: transform; }
+.shore { padding-bottom: 0; } /* the footer bar ends the page */
+
+/* ---------- About ---------- */
+
+.about {
+  width: calc(78 * var(--u));
+  margin: 0 auto;
+  padding-top: calc(4 * var(--u));
+  text-align: center;
+}
+.about__title {
+  margin: 0;
+  font-family: "Forta", serif;
+  font-weight: 400;
+  font-size: calc(5.2 * var(--u)); /* same as the Lambda Class heading */
+  line-height: 1;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.about__body {
+  width: calc(46 * var(--u));
+  margin: calc(2.4 * var(--u)) auto 0;
+  font-size: calc(1.72 * var(--u));
+  line-height: 1.3;
+  color: var(--yellow);
+}
+.about__body p { margin: 0; }
+.about__body p + p { margin-top: 1.1em; } /* a clear break between paragraphs */
+
+/* ---------- How to catch a lambda (catch.js), between the tins and the photo ---------- */
+/* set like the other sections: the same column, gap, heading and hint; the game sits in a stage
+   below with no background of its own, on the site's water */
+.catch { width: calc(78 * var(--u)); margin: calc(15 * var(--u)) auto 0; text-align: center; }
+.catch__title { /* same heading style as the other sections */
+  margin: 0;
+  font-family: "Forta", serif; font-weight: 400;
+  font-size: calc(5.2 * var(--u)); line-height: 1; letter-spacing: -.01em;
+  text-transform: uppercase; color: var(--orange);
+}
+.catch__hint { margin: calc(2.4 * var(--u)) 0 calc(3 * var(--u)); font-size: calc(1.72 * var(--u)); line-height: 1.3; color: var(--yellow); }
+.catch__stage {
+  --card: #1c1870; /* a navy a step lighter than the water, for the tray and cards */
+  /* as tall as it can be while fitting under the nav on short screens (laptops), never cramped */
+  position: relative; height: clamp(400px, calc(100svh - 110px), max(560px, calc(44 * var(--u))));
+  /* as wide as the tins above (their tray's width, tins.css), centred on the column */
+  --stage-w: calc(1.2 * (78 * var(--u) - 3 * 5.4 * var(--u)) + 3 * 5.4 * var(--u));
+  width: var(--stage-w); margin-left: calc((100% - var(--stage-w)) / 2);
+  text-align: left; container-type: inline-size; user-select: none;
+}
+.cg-bub.main { cursor: pointer; } /* the usual cursor, a pointer over things you can press */
+.cg-scene { position: absolute; z-index: 2; inset: 0; }
+.cg-amb { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+/* the castle: positioned by catch.js, floated by main.js (it's one of the "bodies") */
+.catch__castle { position: absolute; z-index: 3; pointer-events: none; }
+.cg-castle, .cg-castle-glow { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.cg-castle { opacity: .9; filter: hue-rotate(-22deg) brightness(1.12) saturate(1.05) drop-shadow(0 0 2px rgba(255, 236, 214, .9)) drop-shadow(0 0 12px rgba(228, 77, 107, .75)); }
+/* its glow breathes: a copy carrying the big glow, drawn once and faded in and out (fading is
+   nearly free; animating the blur itself would redraw the whole castle every frame) */
+.cg-castle-glow {
+  filter: hue-rotate(-22deg) brightness(1.12) saturate(1.05) drop-shadow(0 0 3px rgba(255, 240, 224, 1)) drop-shadow(0 0 18px rgba(228, 77, 107, .95)) drop-shadow(0 0 44px rgba(228, 77, 107, .6));
+  opacity: 0; will-change: opacity; animation: cg-glow 4.5s ease-in-out infinite alternate;
+}
+@keyframes cg-glow { to { opacity: .9; } }
+/* fish */
+.cg-fl { position: absolute; left: 0; top: 0; z-index: 4; will-change: transform; transition: filter 1.4s ease, opacity 1.8s ease; pointer-events: none; }
+.cg-fl img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 0 5px rgba(242, 217, 182, .38)); }
+.cg-fl.calm { opacity: .55; }
+.watch .cg-fl.calm { opacity: .85; }
+.cg-fl.glow { filter: drop-shadow(0 0 8px rgba(242, 217, 182, .95)) drop-shadow(0 0 22px rgba(228, 77, 107, .85)) drop-shadow(0 0 46px rgba(228, 77, 107, .45)); }
+/* bubbles */
+.cg-bub { position: absolute; left: 0; top: 0; z-index: 6; will-change: transform; }
+.cg-bub img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; max-width: none; }
+.cg-bub.main { touch-action: manipulation; opacity: .5; animation: cg-in .5s ease-out backwards; }
+.cg-bub.main:hover { opacity: .75; }
+.cg-bub.main img { filter: drop-shadow(0 0 6px rgba(255, 240, 224, .9)) drop-shadow(0 0 16px rgba(228, 77, 107, .75)) drop-shadow(0 0 30px rgba(228, 77, 107, .4)); }
+.cg-bub.small { pointer-events: none; opacity: .4; animation: cg-in .5s ease-out backwards; }
+.cg-bub.amb { z-index: auto; opacity: .24; }
+@keyframes cg-in { from { opacity: 0; } }
+/* a bait found: its card, a glow behind and a burst */
+.cg-bait {
+  /* a gear tag: the shape is an SVG drawn to the card's size by catch.js (drawTag) */
+  position: absolute; z-index: 8; transform: translate(-50%, -50%); text-align: center;
+  width: max-content; max-width: min(320px, 86vw); padding: 36px 26px 16px;
+  animation: cg-pop .7s cubic-bezier(.2, 1.2, .35, 1) both;
+}
+.cg-tagsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; filter: drop-shadow(0 0 18px rgba(228, 77, 107, .5)) drop-shadow(0 0 6px rgba(242, 217, 182, .45)); }
+.cg-bait.small { max-width: min(250px, 80vw); }
+.cg-bait.small .bw { font-size: clamp(20px, 2.8vw, 32px); }
+.cg-bait.big { max-width: min(340px, 86vw); padding: 40px 30px 20px; }
+.cg-bait[data-shape="2"] { padding: 42px 44px 30px; }      /* oval: keep the words inside the curve */
+.cg-bait[data-shape="3"] { padding-top: 58px; }            /* pointed top */
+.cg-bait[data-shape="4"] { padding-left: 46px; padding-right: 46px; } /* hexagon */
+.cg-bait[data-shape="6"] { padding: 18px 60px; }          /* pennant: hole in the point, words still centred */
+.cg-bait[data-shape="7"] { padding-top: 48px; }            /* arched top */
+.cg-bait .bw { display: block; font-family: "Forta", serif; text-transform: uppercase; font-size: clamp(24px, 3.4vw, 40px); line-height: 1; color: var(--orange); }
+.cg-bait small { display: block; margin-top: 8px; font-size: 13px; color: var(--yellow); }
+@keyframes cg-pop { from { transform: translate(-50%, -50%) scale(.2); opacity: 0; } }
+.cg-bgl { position: absolute; z-index: 7; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(242, 217, 182, .5), rgba(228, 77, 107, .3) 52%, transparent 74%); animation: cg-gl 2.4s ease-in-out infinite alternate; transition: opacity .6s; }
+@keyframes cg-gl { from { transform: scale(.8); opacity: .7; } to { transform: scale(1.12); opacity: 1; } }
+.cg-bbr { position: absolute; z-index: 7; pointer-events: none; }
+.cg-bbr img { display: block; max-width: none; position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+/* the tray of Lambdas: along the bottom, or down the left once the stage is wide enough */
+.cg-tray {
+  position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; height: 146px;
+  display: flex; gap: 6px; align-items: stretch; padding: 8px 14px; overflow-x: auto;
+  border: 4px solid var(--teal); border-radius: 30px; background: color-mix(in srgb, var(--card) 88%, transparent);
+}
+.cg-tray button { flex: 0 0 112px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; padding: 8px 4px; background: transparent; border: 2px solid transparent; border-radius: 20px; color: var(--pale); font: inherit; font-size: 13px; transition: background .35s ease; }
+.cg-tray button:hover { background: rgba(241, 221, 238, .08); }
+.cg-tray img { height: 58px; width: 104px; object-fit: contain; transition: filter .5s ease; }
+.cg-tray button:not(.fnd) img { filter: brightness(0) drop-shadow(0 0 1px rgba(241, 221, 238, .6)); }
+.cg-tray b { font-weight: 500; line-height: 1.15; text-align: center; white-space: nowrap; }
+.cg-tray .got { color: var(--orange); }
+.cg-tray i { font-style: normal; font-size: 11px; line-height: 1.2; text-align: center; color: var(--yellow); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cg-tray i:empty { display: none; }
+@container (min-width: 900px) {
+  .cg-tray { right: auto; top: 0; bottom: 0; height: auto; width: 320px; display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: min-content; align-content: start; gap: 6px; padding: 12px 10px; overflow-x: hidden; overflow-y: auto; border-radius: 26px; scrollbar-width: thin; scrollbar-color: var(--teal) transparent; }
+  .cg-tray button { width: 100%; padding: 8px 6px; gap: 4px; }
+  .cg-tray img { width: 100%; height: 62px; }
+  .cg-tray b { font-size: 13px; }
+  .cg-tray i { font-size: 11.5px; }
+}
+/* the win card */
+.cg-win { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; }
+.cg-win[hidden] { display: none; }
+.cg-tag { width: min(390px, 100%); border: 6px solid var(--teal); border-radius: 30px; background: var(--card); overflow: hidden; padding-bottom: 24px; text-align: center; animation: cg-pop2 .55s cubic-bezier(.2, 1.2, .35, 1); }
+@keyframes cg-pop2 { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+.cg-ring { display: block; width: 38px; height: 38px; margin: 16px auto 11px; border: 5px solid var(--teal); border-radius: 50%; background: var(--navy); }
+.cg-band { background: var(--orange); padding: 12px 20px 11px; }
+.cg-band h3 { margin: 0; font-family: "Forta", serif; font-weight: 400; text-transform: uppercase; font-size: clamp(25px, 5vw, 34px); line-height: 1.05; color: var(--navy); }
+.cg-timer { height: 7px; margin: 22px 30px 0; border-radius: 4px; background: rgba(242, 217, 182, .16); overflow: hidden; }
+.cg-timer i { display: block; height: 100%; border-radius: 4px; background: var(--yellow); transform-origin: left center; animation: cg-tm 5s linear forwards; }
+@keyframes cg-tm { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .cg-castle-glow, .cg-bub, .cg-bait { animation: none !important; } }
+
+/* ---------- Ally's scaly picture (from pledge-site), in the deep ---------- */
+
+.scales {
+  width: calc(78 * var(--u));
+  margin: 0 auto;
+  padding-top: calc(15 * var(--u)); /* the same gap as between What is a Lambda and Meet the Lambdas */
+  color: var(--yellow);
+}
+.scales__head {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  text-align: center;
+  margin-bottom: calc(3 * var(--u));
+}
+.scales__title {
+  margin: 0;
+  font-family: "Forta", serif;
+  font-weight: 400;
+  font-size: calc(5.2 * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.scales__hint { margin: calc(2.4 * var(--u)) 0 0; font-size: calc(1.72 * var(--u)); line-height: 1.3; } /* same as the other body text */
+.scales__print {
+  position: relative;
+  padding: calc(1.2 * var(--u));
+  background: var(--teal); /* plum */
+  rotate: -.6deg;
+  /* short screens (laptops): narrow the photo so the heading and the whole picture fit on screen
+     together, below the nav bar. 115px = the nav and a little air; 15.3u = the heading block and
+     the print's padding; 1.6 = the frame's 1440 / 900 shape. */
+  max-width: max(min(100%, 420px), calc((100vh - 115px - 15.3 * var(--u)) * 1.6 + 2.4 * var(--u)));
+  max-width: max(min(100%, 420px), calc((100svh - 115px - 15.3 * var(--u)) * 1.6 + 2.4 * var(--u)));
+  margin-inline: auto;
+}
+/* the Figma frames' width (1440), cut shorter at the bottom; the photo fills it from the top */
+.scales__frame { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; background: #9c4873; }
+/* The photo (1294 x 986) at 1:1 in the 1440 x 900 frame, placed so the whole group sits in the
+   window the permanent border scales leave open (below the top row, between the side bands).
+   The strips it leaves at the top and sides are under those scales. */
+.scales__frame img { position: absolute; left: calc(110 / 1440 * 100%); top: calc(45 / 900 * 100%); width: calc(1294 / 1440 * 100%); height: auto; }
+.scales__frame canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%2314105c' stroke-width='3'/%3E%3Ccircle cx='14' cy='14' r='2.5' fill='%23e44d6b'/%3E%3C/svg%3E") 14 14, crosshair;
+}
+
+/* ---------- The Lambda wordmark, in dots on the water ---------- */
+.mark { width: calc(70 * var(--u)); margin: calc(15 * var(--u)) auto 0; } /* the same gap as between the sections */
+.mark__img { display: block; width: 100%; height: auto; opacity: 0; } /* holds its place; mark.js draws it in dots */
+/* one layer back, on the water: above the halftone (.shoal-wrap, also z −1 but earlier in the page) and under every
+   bit of content, so the footer hides the dots coming out from behind it */
+.mark__dots { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+
+/* ---------- Footer, in the deep ---------- */
+
+/* ---------- Footer: the official atdumich.com footer ---------- */
+.foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px;
+  margin-top: calc(15 * var(--u)); /* same gap as between the sections */
+  padding: 48px 80px;
+  background: #000;
+  color: #fff;
+  font: 400 20px/25px "DM Sans", system-ui, sans-serif;
+  letter-spacing: -1px;
+}
+.foot__group { display: flex; align-items: center; gap: 6px; }
+.foot__group span { opacity: 1; }
+.foot a { color: inherit; text-decoration: none; }
+.foot a:hover, .foot a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .foot { flex-direction: column; padding: 36px 24px; font-size: 17px; }
+}
+
+/* ---------- Header: the official atdumich.com nav, a white pill pinned to the top ---------- */
+.site-nav {
+  position: fixed; top: 10px; left: 15px; right: 15px; z-index: 60; /* above the popped-out fish */
+  height: 81px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px 0 28px;
+  background: rgba(255, 255, 255, .89);
+  border-radius: 50px;
+}
+.site-nav__logo { display: block; line-height: 0; }
+.site-nav__logo img { width: 72px; height: auto; }
+.site-nav__links { display: flex; align-items: center; }
+.site-nav__links a {
+  display: flex; align-items: center; height: 49px; padding: 0 18px;
+  color: #000; text-decoration: none;
+  font: 400 16px/1 Arial, Helvetica, sans-serif; letter-spacing: -0.8px;
+}
+.site-nav__links a:hover, .site-nav__links a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .site-nav { height: 64px; top: 8px; left: 8px; right: 8px; padding: 0 6px 0 20px; }
+  .site-nav__logo img { width: 60px; }
+  .site-nav__links a { padding: 0 10px; font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .site-nav { height: 56px; padding: 0 4px 0 16px; }
+  .site-nav__logo img { width: 50px; }
+  .site-nav__links a { height: 40px; padding: 0 8px; font-size: 13px; letter-spacing: -0.5px; }
+}
+
+/* ---------- A fish slipping out of its tin ---------- */
+
+.fish-layer { position: absolute; inset: 0; z-index: 40; overflow: clip; pointer-events: none; }
+
+.release {
+  position: absolute; left: 0; top: 0; z-index: 40; /* page coordinates, so it scrolls with the page */
+  height: auto;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* letters that float on the water one by one (main.js) */
+.float-word, .float-tail { white-space: nowrap; }
+.float-letter { display: inline-block; white-space: pre; }

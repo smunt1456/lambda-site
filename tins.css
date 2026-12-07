@@ -1,0 +1,193 @@
+/* Fish tins, ported from pledge-site (src/styles/tins.css).
+   Geometry is in % of the tin body (460 × 685 in the Figma art). */
+
+.meet {
+  width: calc(78 * var(--u));
+  margin: calc(15 * var(--u)) auto 0; /* --section-gap: the same space between every section */
+  text-align: center;
+}
+.meet__title { /* same heading style as About us */
+  margin: 0;
+  font-family: "Forta", serif;
+  font-weight: 400;
+  font-size: calc(5.2 * var(--u)); /* same as the Lambda Class heading */
+  line-height: 1;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.meet__hint {
+  display: flex; justify-content: center; align-items: center; gap: calc(1.6 * var(--u));
+  margin: calc(2.4 * var(--u)) 0 calc(4.5 * var(--u));
+  font-size: calc(1.72 * var(--u)); /* same size as the About us text */
+  line-height: 1.3;
+  color: var(--yellow);
+}
+
+.tray {
+  position: relative; z-index: 2;
+  list-style: none; margin: 0; padding: 0; /* turning keys poke out to the left */
+  /* tins 20% bigger than the heading's column would give them (same gaps), so the tray is wider
+     than the section and centred on it */
+  --tray-w: calc(1.2 * (78 * var(--u) - 3 * 5.4 * var(--u)) + 3 * 5.4 * var(--u));
+  width: var(--tray-w);
+  margin-left: calc((100% - var(--tray-w)) / 2);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: calc(5.4 * var(--u));
+  row-gap: calc(4.4 * var(--u));
+}
+
+.tin {
+  --tilt: 0deg;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 460 / 685;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  container-type: inline-size;
+  rotate: var(--tilt);
+  transition: rotate .35s cubic-bezier(.2, .9, .3, 1.4), translate .35s cubic-bezier(.2, .9, .3, 1.4), filter .3s, opacity .6s;
+  opacity: 0;
+  translate: 0 40px;
+}
+.tin.in { opacity: 1; translate: 0 0; transition-delay: calc(var(--i, 0) % 4 * 70ms); }
+.tin:nth-child(3n) { --tilt: 1.6deg; }
+.tin:nth-child(3n + 1) { --tilt: -1.4deg; }
+.tin:nth-child(4n + 2), .tin:nth-child(4n + 4) { margin-top: calc(5.5 * var(--u)); }
+.tin:hover, .tin.is-open {
+  rotate: 0deg; translate: 0 -8px; z-index: 2;
+  transition-delay: 0s;
+  filter: drop-shadow(calc(.55 * var(--u)) calc(.7 * var(--u)) 0 color-mix(in srgb, var(--navy) 35%, transparent));
+}
+.tin:focus-visible { outline: 3px dashed var(--orange); outline-offset: 10px; border-radius: 12%; }
+
+.tin__body { position: absolute; inset: 0; display: block; }
+
+/* Figma cans: the opened drawing under the lid, uncovered as the lid comes off */
+.tin__open {
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+  user-select: none; pointer-events: none;
+}
+.tin.is-shut .tin__open { visibility: hidden; }
+/* Figma cans: a copy of the open drawing cut down to its rolled-up lid, slid along with the opening edge */
+.tin__curl {
+  position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%;
+  user-select: none; pointer-events: none; opacity: 0;
+}
+.tin.is-shut .tin__curl { visibility: hidden; }
+/* corner cans: the curl travels across the tin, so it's cut to the tin's outline plus the spot in the
+   corner where it's drawn (…-shape): it may only hang over the edge where the drawing does */
+.tin__curlwrap { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.tin__curlwrap[style] {
+  -webkit-mask: var(--curl-shape) center / 100% 100% no-repeat;
+  mask: var(--curl-shape) center / 100% 100% no-repeat;
+}
+/* the light and shade that go with it: the roll's shadow on the inside, the lid bending into it,
+   a glint sliding round the roll. Positioned per frame in tins.js; gone once the tin is open. */
+.tin__shade, .tin__bend, .tin__glint {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+}
+.tin__shade { z-index: 1; }
+.tin__bend { z-index: 2; }
+.tin__glint { z-index: 3; mix-blend-mode: screen; }
+/* cut to the tin's drawn outline: the box is a little wider than the drawing */
+.tin__shade, .tin__bend, .tin__glint {
+  -webkit-mask: var(--tin-shape) center / 100% 100% no-repeat;
+  mask: var(--tin-shape) center / 100% 100% no-repeat;
+}
+.tin__body { transform-origin: 50% 90%; }
+
+/* inside of the tin, revealed as the lid comes off */
+.tin__inside {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; gap: 6cqi;
+  padding: 7.5cqi 7.5cqi 9cqi;
+  background: var(--grain) center / 220px, var(--navy);
+  border-radius: 15% / 10%;
+  text-align: left;
+}
+.tin.is-shut .tin__inside { visibility: hidden; }
+.tin__photo {
+  display: block; flex: none;
+  aspect-ratio: 6 / 5;
+  border-radius: 10cqi;
+  overflow: hidden;
+  background: var(--teal);
+}
+.tin__photo canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; filter: contrast(1.05) saturate(1.1); }
+.tin__info {
+  display: flex; flex-direction: column; gap: .5cqi;
+  color: var(--yellow);
+  font-family: "Outfit", sans-serif;
+  font-size: 7.4cqi;
+  line-height: 1.2;
+  text-transform: lowercase;
+  opacity: calc((var(--p, 0) - .35) * 3);
+  translate: 0 calc((1 - var(--p, 0)) * 6cqi);
+}
+.tin__name {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  color: var(--pale);
+  font-size: 8.4cqi;
+  margin-bottom: 1.5cqi;
+}
+
+/* the lid art from Figma */
+.tin__lid {
+  position: absolute; top: 0; left: 0; z-index: 2;
+  width: 100%; height: 100%;
+  user-select: none; pointer-events: none;
+}
+.tin__lid { max-width: none; } /* placed per tin from members.js lidBox: rings and keys hang outside the body */
+
+/* the lid winds onto a grey metal roll, as in the drawings */
+.tin__roll {
+  position: absolute; z-index: 4; left: -4%; width: 108%;
+  height: 10%;
+  translate: 0 -50%;
+  background: linear-gradient(to bottom, #8d8f97 0%, #d9dbe0 22%, #f4f5f7 34%, #a9abb2 58%, #6f7178 100%);
+  border: 1.2cqi solid var(--navy);
+  border-radius: 999px;
+  opacity: 0;
+  box-shadow: inset 0 -1.5cqi 0 rgba(0, 0, 0, .12);
+}
+.tin__key { position: absolute; right: 99%; top: 50%; height: 210%; translate: 0 -50%; overflow: visible; }
+
+/* middle tab: the lid rolls back on itself into a grey metal roll */
+.tin__under {
+  position: absolute; z-index: 3; left: 2%; right: 2%;
+  display: block;
+  background: linear-gradient(to bottom, #8d8f97 0%, #d9dbe0 20%, #f4f5f7 32%, #a9abb2 60%, #6f7178 100%);
+  border: 1.2cqi solid var(--navy);
+  border-radius: 6% 6% 16cqi 16cqi / 6% 6% 16cqi 16cqi;
+  opacity: 0;
+}
+
+/* corner tab: the grey metal underside of the lid curling over the fold */
+.tin__flap {
+  position: absolute; z-index: 3;
+  left: -50%; top: -50%; width: 200%; height: 200%;
+  display: block;
+  background: linear-gradient(135deg, #6f7178 30%, #a9abb2 40%, #eceef1 46%, #c5c7cd 52%, #8d8f97 62%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tin__ring-wrap {
+  position: absolute; z-index: 4;
+  width: 17%; aspect-ratio: 40 / 52;
+  left: 50%; top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.tin--middle .tin__ring-wrap { translate: none; }
+.tin__ring { width: 100%; height: 100%; display: block; overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tin { transition: none; }
+}
